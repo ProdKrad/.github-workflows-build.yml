@@ -1,0 +1,14 @@
+name: build
+on: [push, workflow_dispatch]
+jobs:
+  vst3:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v5
+      - run: Expand-Archive GlitchSuite.zip -DestinationPath src
+      - run: cmake -S src -B build -A x64
+      - run: cmake --build build --config Release --parallel
+      - uses: actions/upload-artifact@v6
+        with:
+          name: GlitchSuite-Windows
+          path: build/GlitchSuite_artefacts/Release/VST3/
